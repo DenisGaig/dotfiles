@@ -48,7 +48,8 @@ alias za="zathura"
 #alias nvim-pack="NVIM_APPNAME=nvim-pack nvim" # variable pour changer les chemins XDG pour nvim-pack
 
 # alias youtube à utilser avec ytmp3 'url'
-alias yt='yt-dlp -x --audio-format mp3 --embed-metadata --embed-thumbnail --sleep-requests 1 --sleep-interval 5 --cookies-from-browser firefox -o "/data/storage/musique/%(title)s.%(ext)s"'
+alias yt='yt-dlp -x --audio-format mp3 --embed-metadata --embed-thumbnail --sleep-requests 1 --sleep-interval 5 --cookies-from-browser "firefox:/home/denis/.config/librewolf/librewolf/4iifn97s.default-release" -o "/data/storage/musique/%(title)s.%(ext)s"'
+# funcsave yt
 
 # Git alias
 alias g="git"
@@ -105,7 +106,8 @@ if not string match -q -- $PNPM_HOME $PATH
   set -gx PATH "$PNPM_HOME" $PATH
 end
 # pnpm end
-set -x PATH ~/.npm-global/bin $PATH
+# set -x PATH ~/.npm-global/bin $PATH
+fish_add_path ~/.npm-global/bin # fish_add_path n’ajoute pas un dossier déjà présent dans le PATH
 
 # ===== CONFIG DE LIBVIRT pour les VMs ======
 set -gx LIBVIRT_DEFAULT_URI qemu:///system
