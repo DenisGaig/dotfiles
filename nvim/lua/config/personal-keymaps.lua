@@ -61,8 +61,20 @@ vim.keymap.set("n", "<leader>cs", "<cmd>LuaSnipAutoToggle<cr>", { desc = "Toggle
 -- ============================================================
 -- 🔑 AI Toggle NeoCodeium
 -- ============================================================
-vim.keymap.set("n", "<leader>ae", "<cmd>NeoCodeium enable_buffer<cr>", { desc = "Codeium enable buffer" })
-vim.keymap.set("n", "<leader>ad", "<cmd>NeoCodeium disable_buffer<cr>", { desc = "Codeium disable buffer" })
+-- vim.keymap.set("n", "<leader>ae", "<cmd>NeoCodeium enable_buffer<cr>", { desc = "Codeium enable buffer" })
+-- vim.keymap.set("n", "<leader>ad", "<cmd>NeoCodeium disable_buffer<cr>", { desc = "Codeium disable buffer" })
+
+vim.keymap.set("n", "<leader>ae", "<cmd>Minuet virtualtext enable<cr>", {
+    desc = "Minuet enable buffer",
+})
+
+vim.keymap.set("n", "<leader>ad", "<cmd>Minuet virtualtext disable<cr>", {
+    desc = "Minuet disable buffer",
+})
+
+vim.keymap.set("n", "<leader>at", "<cmd>Minuet virtualtext toggle<cr>", {
+    desc = "Minuet toggle buffer",
+})
 
 -- ========================================================
 -- Compilation et run du fichier courant en C
