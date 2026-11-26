@@ -16,16 +16,16 @@ window {
     location:                    center;
     anchor:                      center;
     fullscreen:                  false;
-    width:                       900px;
-    height:                      600px;
+    width:                       570px;
+    height:                      500px;
     x-offset:                    0px;
-    y-offset:                    0px;
+    y-offset:                    50px;
 
     enabled:                     true;
     margin:                      0px;
     padding:                     0px;
     border:                      2px solid;
-    border-radius:               20px;
+    border-radius:               10px;
     border-color:                @border-col;
     background-color:            rgba(30, 30, 46, 0.98);
     cursor:                      "default";
@@ -36,7 +36,7 @@ mainbox {
     enabled:                     true;
     spacing:                     20px;
     margin:                      0px;
-    padding:                     30px;
+    padding:                     10px;
     border:                      0px solid;
     border-radius:               0px;
     border-color:                @selected;
@@ -47,11 +47,11 @@ mainbox {
 /*****----- Inputbar -----*****/
 inputbar {
     enabled:                     true;
-    spacing:                     15px;
+    spacing:                     10px;
     margin:                      0px;
-    padding:                     20px 25px;
+    padding:                     10px 25px;
     border:                      0px solid;
-    border-radius:               15px;
+    border-radius:               10px;
     border-color:                @selected;
     background-color:            @surface0;
     text-color:                  @text;
@@ -62,7 +62,7 @@ prompt {
     enabled:                     true;
     background-color:            transparent;
     text-color:                  @accent;
-    font:                        "FiraCode Nerd Font Bold 12";
+    font:                        "FiraCode Nerd Font Bold 10";
 }
 
 entry {
@@ -72,7 +72,7 @@ entry {
     cursor:                      text;
     placeholder:                 "Search wallpapers...";
     placeholder-color:           @overlay0;
-    font:                        "FiraCode Nerd Font 11";
+    font:                        "FiraCode Nerd Font 10";
 }
 
 /*****----- Listview -----*****/
@@ -87,10 +87,10 @@ listview {
     reverse:                     false;
     fixed-height:                true;
     fixed-columns:               true;
-    
+
     spacing:                     15px;
     margin:                      0px;
-    padding:                     15px 10px 15px 15px;
+    padding:                     15px 10px 15px 10px;
     border:                      0px solid;
     border-radius:               0px;
     border-color:                @selected;
@@ -143,10 +143,10 @@ element alternate.normal {
 element-icon {
     background-color:            transparent;
     text-color:                  inherit;
-    size:                        120px;
+    size:                        90px;
     cursor:                      inherit;
     border-radius:               12px 12px 0px 0px;
-    padding:                     10px;
+    padding:                     2px;
 }
 
 element-text {
@@ -155,7 +155,7 @@ element-text {
     cursor:                      inherit;
     vertical-align:              0.5;
     horizontal-align:            0.5;
-    padding:                     12px;
+    padding:                     3px;
     font:                        "JetBrainsMono Nerd Font 9";
 }
 

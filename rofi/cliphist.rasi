@@ -16,10 +16,10 @@ window {
     location:                    southeast;
     anchor:                      center;
     fullscreen:                  false;
-    width:                       750px;
+    width:                       550px;
     height:                      260px;
-    x-offset:                    -15px;
-    y-offset:                    -15px;
+    x-offset:                    15px;
+    y-offset:                    15px;
 
     enabled:                     true;
     margin:                      0px;
