@@ -1,79 +1,103 @@
 #!/usr/bin/env bash
 
+set -u
+
 WALLPAPER_DIR="$HOME/Images/wallpaper"
 CACHE_DIR="$HOME/.cache/rofi/wallpaper-thumbs"
+CURRENT_WALLPAPER="$HOME/.cache/current_wallpaper"
 
-# Create cache directory if it doesn't exist
+# Vérification des dépendances
+for cmd in find magick rofi wal awww; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        notify-send "Wallpaper" "Commande introuvable : $cmd"
+        exit 1
+    fi
+done
+
 mkdir -p "$CACHE_DIR"
 
-# Function to generate thumbnail
+# Récupération des images
+mapfile -d '' -t images < <(
+    find "$WALLPAPER_DIR" -maxdepth 1 -type f \
+        \( -iname "*.jpg" -o -iname "*.jpeg" \
+        -o -iname "*.png" -o -iname "*.gif" \) \
+        -print0 | sort -z
+)
+
+if ((${#images[@]} == 0)); then
+    notify-send "Wallpaper" "Aucune image trouvée"
+    exit 1
+fi
+
+# Génération des miniatures
 generate_thumbnail() {
     local source="$1"
     local dest="$2"
 
-    # Only regenerate if thumbnail doesn't exist or source is newer
-    if [[ ! -f "$dest" ]] || [[ "$source" -nt "$dest" ]]; then
-        magick "$source" -resize 300x200^ -gravity center -extent 300x200 "$dest" 2>/dev/null
+    if [[ ! -f "$dest" || "$source" -nt "$dest" ]]; then
+        magick "$source[0]" \
+            -resize 300x200^ \
+            -gravity center \
+            -extent 300x200 \
+            "$dest" 2>/dev/null
     fi
 }
 
-# Get a list of image files
-mapfile -t images < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \
-    \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.gif" \) |
-    sort)
-
-# Generate thumbnails and prepare rofi entries
-entries=()
 for img in "${images[@]}"; do
     filename=$(basename "$img")
-    thumbnail="$CACHE_DIR/${filename%.*}.png"
-
-    # Generate thumbnail in background if needed
+    thumbnail="$CACHE_DIR/${filename}.png"
     generate_thumbnail "$img" "$thumbnail" &
-
-    # Create rofi entry with icon
-    entries+=("$filename\0icon\x1f$thumbnail")
 done
 
-# Wait for thumbnail generation to complete
 wait
 
-# Show rofi with custom theme
-selected_name=$(printf '%b\n' "${entries[@]}" | rofi -dmenu -i -p "🖼 " \
-    -theme ~/.config/rofi/wallpaper.rasi \
-    -show-icons)
+# Sélection de l'image
+select_wallpaper() {
+    local index
 
-# Exit if no selection
-[ -z "$selected_name" ] && exit 0
+    index=$(
+        for img in "${images[@]}"; do
+            filename=$(basename "$img")
+            thumbnail="$CACHE_DIR/${filename}.png"
+            printf '%s\0icon\x1f%s\n' "$filename" "$thumbnail"
+        done | rofi -dmenu -i -p "🖼 " \
+            -theme "$HOME/.config/rofi/wallpaper.rasi" \
+            -show-icons -format i
+    )
 
-# Get the full path that matches the chosen filename
-selected_wallpaper=$(printf '%s\n' "${images[@]}" | grep "/$selected_name$")
+    [[ "$index" =~ ^[0-9]+$ ]] || return 1
+    [[ "$index" -lt "${#images[@]}" ]] || return 1
 
-# --- APPLICATION DU FOND D'ÉCRAN ET PYWAL ---
+    printf '%s\n' "${images[$index]}"
+}
 
-# 1. Lancer pywal pour générer les couleurs et mettre à jour waybar
-# -i : image source
-# -n : ne pas modifier le fond d'écran (on laisse hyprpaper le faire)
-# -q : silencieux
-# -s : ne pas envoyer de séquences d'échappement au terminal
-wal -i "$selected_wallpaper" -n -q -s
+# Choix du fond d'écran
+case "${1:-}" in
+--random)
+    selected_wallpaper="${images[RANDOM % ${#images[@]}]}"
+    ;;
+*)
+    selected_wallpaper=$(select_wallpaper) || exit 0
+    ;;
+esac
 
-# Forcer Waybar à relire le CSS généré par pywal
-killall -SIGUSR2 waybar 2>/dev/null
-
-# Réinitialise hyprpaper pour forcer le rechargement
-hyprctl hyprpaper unload all
-hyprctl hyprpaper preload "$selected_wallpaper"
-
-# Appliquer le fond d'écran avec hyprpaper
-hyprctl hyprpaper wallpaper "eDP-1, $selected_wallpaper"
-
-# Vérifier si HDMI-A-2 est branché
-if hyprctl monitors | grep -q "HDMI-A-2"; then
-    hyprctl hyprpaper wallpaper "HDMI-A-2, $selected_wallpaper"
+# Génération de la palette
+if ! wal -i "$selected_wallpaper" -n -q -s; then
+    notify-send "Wallpaper" "Échec de la génération de la palette"
+    exit 1
 fi
 
-# hyprctl hyprpaper preload "$selected_wallpaper"
+# Application du fond d'écran sur tous les écrans
+if ! awww img \
+    --transition-type random \
+    --transition-duration 1.5 \
+    "$selected_wallpaper"; then
+    notify-send "Wallpaper" "Impossible d'appliquer le fond d'écran"
+    exit 1
+fi
 
-# Optional: Save current wallpaper to a file for persistence
-echo "$selected_wallpaper" >"$HOME/.cache/current_wallpaper"
+# Mémorisation du fond actuel
+echo "$selected_wallpaper" >"$CURRENT_WALLPAPER"
+
+# Actualisation de Waybar
+pkill -SIGUSR2 waybar 2>/dev/null || true
