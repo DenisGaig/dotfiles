@@ -262,8 +262,10 @@ local niri_margin_v = 40 -- marge haut/bas en pixels (à ajuster)
 
 -- Workspaces sur lesquels le mode Niri est désactivé
 local niri_excluded_workspaces = {
-	["3"] = true, -- Navigateur
+	["3"] = true, -- Brave
+	["4"] = true, -- Qutebrowser + Librewolf
 	["5"] = true, -- Claude
+	["6"] = true, -- Obsidian
 	["8"] = true, -- Music
 	["9"] = true, -- KeypassXC
 }
@@ -350,6 +352,44 @@ hl.bind(mainMod .. " + G", function()
 	})
 end, { description = "Toggle fenêtre seule centrée / plein écran" })
 
+--  ============================================================================
+-- LAYOUTS PAR DÉFAUT PAR WORKSPACE
+-- ============================================================================
+-- Layout par défaut (scrolling) : hérité de ta config générale
+
+-- Exceptions :
+-- hl.workspace_rule({ workspace = "1", layout = "master" }) -- Terminal
+hl.workspace_rule({ workspace = "2", layout = "master" }) -- Neovim
+-- hl.workspace_rule({ workspace = "5", layout = "monocle" }) -- Claude
+-- hl.workspace_rule({ workspace = "4", layout = "dwindle" }) -- Qutebrowser + Librewolf
+
+-- =============================================================================
+-- CYCLE LAYOUTS WITH notify-send
+-- =============================================================================
+
+hl.bind(mainMod .. " + tab", function()
+	local layouts = { "scrolling", "dwindle", "master", "monocle" }
+	local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+	if not workspace then
+		return
+	end
+
+	local next_layout = layouts[1]
+	for i = 1, #layouts do
+		if layouts[i] == workspace.tiled_layout then
+			next_layout = layouts[i % #layouts + 1]
+			break
+		end
+	end
+
+	hl.workspace_rule({ workspace = workspace.addressable_name, layout = next_layout })
+	hl.dispatch(
+		hl.dsp.exec_cmd(
+			"notify-send -t 1500 -h string:x-canonical-private-synchronous:layout 'Layout' '" .. next_layout .. "'"
+		)
+	)
+end, { description = "Cycle layout du workspace" })
+
 -- =============================================================================
 -- WORKSPACES — boucle comme dans l'exemple officiel
 -- code:10 = touche &  (1 sur AZERTY)
@@ -420,5 +460,5 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
