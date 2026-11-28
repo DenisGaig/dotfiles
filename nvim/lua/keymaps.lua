@@ -60,6 +60,7 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>")
 map("n", "<leader>bp", "<C-^>", { desc = "Open last open buffer" })
 map("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Open next open buffer" })
 map("n", "<leader>bb", "<cmd>b#<cr>", { desc = "Alternate buffer" })
+map("n", "<leader>ba", "<cmd>%bd<bar>e#<cr>", { desc = "Close all buffers" })
 
 -- OPEN DIAGNOSTIC LIST
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
