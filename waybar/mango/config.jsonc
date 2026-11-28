@@ -19,6 +19,7 @@
     "custom/temperature",
     // "bluetooth",
     "battery",
+    "custom/color",
     "custom/clock"
   ],
 
@@ -146,6 +147,13 @@
   "cpu": {
     "format": "<span color='#FF9F0A'>  </span>{usage}% ",
     "tooltip": true
+  },
+
+  "custom/color": {
+    "format": "<span> 🎨 </span>",
+    "on-click": "/home/denis/.config/color-tool/color-tool.sh grid",
+    "tooltip": true,
+    "tooltip-format": "Colors"
   },
 
   // "clock": {
