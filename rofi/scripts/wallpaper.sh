@@ -60,7 +60,7 @@ select_wallpaper() {
             filename=$(basename "$img")
             thumbnail="$CACHE_DIR/${filename}.png"
             printf '%s\0icon\x1f%s\n' "$filename" "$thumbnail"
-        done | rofi -dmenu -i -p "🖼 " \
+        done | rofi -dmenu -i -p "🔎 " \
             -theme "$HOME/.config/rofi/wallpaper.rasi" \
             -show-icons -format i
     )
