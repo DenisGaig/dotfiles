@@ -18,7 +18,7 @@ window {
     fullscreen:                  false;
     width:                       900px;
     x-offset:                    0px;
-    y-offset:                    0px;
+    y-offset:                    15px;
 
     enabled:                     true;
     margin:                      0px;
@@ -26,14 +26,14 @@ window {
     border:                      2px solid;
     border-radius:               10px;
     border-color:                @flamingo;
-    background-color:            @surface0;
+    background-color:            #171B1F;
     cursor:                      "default";
 }
 
 /*****----- Main Box -----*****/
 mainbox {
     enabled:                     true;
-    spacing:                     20px;
+    spacing:                     0px;
     margin:                      0px;
     padding:                     10px;
     border:                      0px solid;
@@ -47,26 +47,32 @@ mainbox {
 inputbar {
     enabled:                     true;
     spacing:                     10px;
-    margin:                      0px;
-    padding:                     10px 25px;
+    margin:                      10px 10px ;
+    padding:                     50px 10px;
     border:                      0px solid;
     border-radius:               10px;
     border-color:                @selected;
-    background-color:            @surface0;
+    background-image:            url("~/.config/rofi/images/wall-dark.jpg", width);
+    background-color:            #0155AD;
     text-color:                  @text;
-    children:                    [ "prompt", "entry" ];
+    children:                    [  "entry" ];
 }
 
 prompt {
     enabled:                     true;
-    background-color:            transparent;
+    background-color:            #f0f0e680;
+    padding:                     10px;
     text-color:                  @accent;
     font:                        "FiraCode Nerd Font Bold 10";
 }
 
 entry {
     enabled:                     true;
-    background-color:            transparent;
+    padding:                     10px;
+    margin:                      0px 500px 0px 20px;
+    width:                       100px;
+    border-radius:               10px;
+    background-color:            #f0f0e680;
     text-color:                  @foreground;
     cursor:                      text;
     placeholder:                 "Search wallpapers...";
@@ -124,19 +130,19 @@ element {
 }
 
 element normal.normal {
-    background-color:            @surface0;
+    background-color:            transparent;
     text-color:                  @foreground;
 }
 
 element selected.normal {
-    background-color:            @surface1;
+    background-color:            @base;
     text-color:                  @accent;
-    border:                      3px solid;
+    border:                      2px solid;
     border-color:                @accent;
 }
 
 element alternate.normal {
-    background-color:            @surface0;
+    background-color:            transparent;
     text-color:                  @foreground;
 }
 
