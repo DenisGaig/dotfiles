@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# rofi-net — menu principal réseau. Chaque entrée lance un module.
+# Usage : rofi-net            (menu principal)
+#         rofi-net <module>   (lance directement un module, ex. ssh)
+
+# Dossier du projet déduit de l'emplacement réel du script (suit les symlinks)
+RN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+export RN_DIR
+# shellcheck source=lib.sh
+source "$RN_DIR/lib.sh"
+
+# run_module NOM — exécute modules/NOM.sh, ou signale qu'il n'existe pas
+run_module() {
+    local script="$RN_DIR/modules/$1.sh"
+    if [ -f "$script" ]; then
+        # bash explicite : pas besoin du bit exécutable sur le module
+        bash "$script"
+    else
+        rn_todo "$1"
+    fi
+}
+
+# Accès direct (utile pour un raccourci clavier dédié, ex. rofi-net ssh)
+if [ $# -ge 1 ]; then
+    run_module "$1"
+    exit 0
+fi
+
+# Menu principal : "libellé" → nom du module
+CHOICE=$(printf '%s\n' \
+    "󰤨  WiFi" \
+    "󰩟  Machines du LAN" \
+    "󰛳  Connexions" \
+    "󰓅  Ping" \
+    "󰖂  Tailscale" \
+    "󰣀  SSH" |
+    rn_menu "󰛳  Réseau")
+
+[ -z "$CHOICE" ] && exit 0
+
+case "$CHOICE" in
+*WiFi) run_module wifi ;;
+*"Machines du LAN") run_module lan ;;
+*Connexions) run_module conns ;;
+*Ping) run_module ping ;;
+*Tailscale) run_module tailscale ;;
+*SSH) run_module ssh ;;
+esac

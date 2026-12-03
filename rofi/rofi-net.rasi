@@ -1,0 +1,87 @@
+configuration {
+    font: "JetBrainsMono Nerd Font 11";
+    show-icons: false;
+    display-drun: "RESEAU";
+}
+
+@import "shared/mocha.rasi"
+@import "shared/fonts.rasi"
+
+* {
+  bg:         #282A36;
+  bg-alt:     #2a2a3e;
+  fg:         #cdd6f4;
+  accent:     #44475A;
+  urgent:     #FF4040;
+  selected:   #bd93f9;
+  // purple:     #bd93f9;
+
+  background-color: transparent;
+  text-color:       @fg;
+}
+
+window {
+  transparency:     "none";
+  location:         northeast;
+  width:            500px;
+  y-offset:         10px;
+  x-offset:         10px;
+
+  enabled:          true;
+  background-color: @bg;
+  border:           1px solid;
+  border-color:     #BD93F9;
+  border-radius:    8px;
+}
+
+mainbox {
+  padding: 8px;
+  background-color: transparent;
+  children:[ "inputbar", "listview"  ];
+}
+
+inputbar {
+  enabled: false;
+}
+
+listview {
+  lines:        6;
+  scrollbar:    false;
+  border:       0;
+  padding:      4px 0;
+  background-color: transparent;
+}
+
+element {
+  padding:      6px 6px;
+  border-radius: 4px;
+  background-color: @bg;
+  text-color: @fg;
+}
+
+// element normal.normal {
+//   background-color: @bg;
+//   text-color:       @fg;
+// }
+
+element selected {
+  background-color: @accent;
+  text-color:       @selected;
+}
+
+// element selected.normal {
+//   background-color: @accent;
+//   text-color:       @selected;
+// }
+
+element-text {
+    background-color: @bg;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-text selected {
+    background-color: @accent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
