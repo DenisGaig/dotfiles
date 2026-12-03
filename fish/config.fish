@@ -21,7 +21,7 @@ alias ls="eza --icons=auto"
 alias lt="eza --tree --level=2 --long --icons --git"
 alias zed='zeditor'
 alias ks="~/.dotfiles/kitty/scripts/ks.sh"
-alias wall='~/.dotfiles/hypr/scripts/random-wallpaper.sh'
+# alias wall='~/.dotfiles/hypr/scripts/random-wallpaper.sh'
 alias ya="yazi"
 alias mkdir="mkdir -pv"
 alias mv="mv -iv"
@@ -73,11 +73,6 @@ end
 
 abbr reload 'source ~/.dotfiles/fish/config.fish'
 abbr -a c clear
-
-# NEOFETCH n'est plus maintenu: script perso pour le remplacer
-#if status is-interactive && test -z "$FZF_PREVIEW_COLUMNS"
-#    /usr/local/bin/motd
-#end
 
 # ============ FZF ===========
 # Utilise CTRL+T pour rechercher des fichiers
