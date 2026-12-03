@@ -1,4 +1,5 @@
-// Config //
+// === Launcher Config === //
+
 configuration {
     terminal:                    "kitty";
     modi:                        "drun,filebrowser,window,emoji:rofimoji";
@@ -19,16 +20,22 @@ configuration {
 
 // Main //
 window {
-    // height:                      12em;
-    width:                       38em;
+    /* properties for window widget */
     transparency:                "real";
+    location:                    center;
+    anchor:                      center;
     fullscreen:                  false;
+    width:                       700px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+
+    /* properties for all widgets */
     enabled:                     true;
+    border-radius:               20px;
     cursor:                      "default";
-    spacing:                     0em;
-    padding:                     0em;
-    border-color:                @main-br;
     background-color:            @main-bg;
+
+    border-color:                @main-br;
     border:                      1px;
     border-radius:               15px;
 }
@@ -37,7 +44,7 @@ mainbox {
     spacing:                     0em;
     padding:                     0em;
     orientation:                 vertical;
-    children:                    [ "listbox" , "inputmode" ];
+    children:                    [ "inputbar", "listbox"  ];
     background-color:            transparent;
 }
 
@@ -48,8 +55,6 @@ listbox {
     orientation:                 horizontal;
     children:                    [ "listview" ];
     background-color:            transparent;
-
-
 }
 
 listview {
@@ -71,48 +76,51 @@ listview {
 
 
 // Inputs //
-inputmode {
-    padding:                     0em;
-    spacing:                     0em;
-    orientation:                 horizontal;
-    children:                    [ "inputbar" , "mode-switcher" ];
-    background-color:            transparent;
-    expand:   false; // ajout pour empecher la barre de grandir en largeur
-}
 inputbar {
     enabled:                     true;
-    width:                       24em;
-    padding:                     0em;
-    spacing:                     0em;
-    padding:                     1.5em 1em 1.5em 2.5em;
-    children:                    [ "entry" ];
+    orientation:                 horizontal;
+    spacing:                     10px;
+    padding:                     80px 60px;
+    children:                    [  "entry", "mode-switcher" ];
+    background-image:            url("~/.config/rofi/images/baleine-crop.jpg", width);
     background-color:            transparent;
-    expand:   false; // ajout pour empecher la barre de grandir en largeur
+    // expand:   false; // ajout pour empecher la barre de grandir en largeur
 }
-entry {
-    vertical-align:              0.5;
-    border-radius:               3em;
+
+textbox-prompt-colon {
     enabled:                     true;
-    spacing:                     0em;
-    padding:                     1em;
-    text-color:                  @main-fg;
+    expand:                      false;
+    str:                         "";
+    padding:                     12px 15px;
+    border-radius:               100%;
     background-color:            @main-bg;
-    border:                      1px;
-    border-color:                @select-bg;
+    text-color:                  @main-fg;
+}
+
+entry {
+    enabled:                     true;
+    expand:                      false;
+    width:                       250px;
+    padding:                     12px 16px;
+    border-radius:               100%;
+    background-color:            @main-bg;
+    text-color:                  @main-fg;
+    cursor:                      text;
+    placeholder:                 "Search";
+    placeholder-color:           inherit;
     font:                        "FiraCode Nerd Font bold 10";
 }
 
 
 // Modes //
 mode-switcher {
-    width:                       13em;
     orientation:                 horizontal;
     enabled:                     true;
-    padding:                     1.5em 2.5em 1.5em 0em;
     spacing:                     1em;
     background-color:            transparent;
 }
 button {
+    width:                       45px;
     cursor:                      pointer;
     padding:                     0em;
     border-radius:               3em;
