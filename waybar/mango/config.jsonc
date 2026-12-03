@@ -4,12 +4,11 @@
   "height": 30,
   "spacing": 0,
   "modules-left": [
-    "custom/keybinds",
     "mango/workspaces",
-    "tray",
-    "network"
+    // "custom/keybinds",
+    "tray"
   ],
-  "modules-center": ["custom/media"],
+  "modules-center": ["custom/media" ],
   "modules-right": [
     "custom/power",
     "pulseaudio",
@@ -19,6 +18,7 @@
     "custom/temperature",
     // "bluetooth",
     "battery",
+    "network",
     "custom/color",
     "custom/clock"
   ],
@@ -27,7 +27,7 @@
     "format": "<span color='#FFD700'>󰌌</span>",
     "on-click": "~/.dotfiles/rofi/scripts/rofi-keybinds.sh",
     "tooltip": true,
-    "tooltip-text": "Afficher les keybinds"
+    "tooltip-format": "Keybinds"
   },
 
   "custom/media": {
