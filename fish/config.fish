@@ -37,6 +37,10 @@ alias tvd='cd (tv dirs)'
 alias tvf='nv (tv files)'
 alias tvt='nv (tv text)'
 
+# alias pour pacman tools
+alias plu='pacman-last-update' # date dernière mise a jour
+alias pmaj='pacman-list-update' # liste des mises à jour disponibles
+
 # alias de sécurité
 alias rm="rm -I --preserve-root"
 alias chown="chown --preserve-root"
