@@ -22,7 +22,7 @@ configuration {
 window {
     location: northeast;
     anchor:   northeast;
-    x-offset: 10px;
+    x-offset: -10px;
     y-offset: 10px;
     width: 520px;
     border: 2px;

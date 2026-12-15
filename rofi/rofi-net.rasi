@@ -25,7 +25,7 @@ window {
   location:         northeast;
   width:            500px;
   y-offset:         10px;
-  x-offset:         10px;
+  x-offset:         -10px;
 
   enabled:          true;
   background-color: @bg;
