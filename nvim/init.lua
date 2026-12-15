@@ -10,6 +10,7 @@ require "statusline"
 require "winbar"
 require "lsp"
 require "config.personal-keymaps"
+require "keyviz"
 require "config.typst"
 require "emotions"
 
