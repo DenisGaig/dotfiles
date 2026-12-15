@@ -1,4 +1,27 @@
 -- =======================================================
+-- 🔑 Keymap pour visualiser les touches saisies = /nvim/lua/keyviz.lua
+-- =======================================================
+
+vim.keymap.set("n", "<leader>uk", require("keyviz").toggle, { desc = "Toggle affichage des touches" })
+vim.keymap.set("n", "<leader>uh", require("keyviz").history, { desc = "Historique des touches" })
+
+-- =======================================================
+-- 🔑 Keymap pour sortir du multi-cursor à la place de CTRL+L qui est déja pris
+-- =======================================================
+
+local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+
+-- vim.keymap.set("n", "<leader>mc", function()
+--     vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+--     vim.cmd.redraw()
+-- end, { desc = "Clear multicursors" })
+
+vim.keymap.set("n", "<Esc>", function()
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+    vim.cmd.nohlsearch()
+end, { desc = "Clear multicursors + search highlight" })
+
+-- =======================================================
 -- 🔑 Keymap pour typst edition
 -- =======================================================
 
