@@ -8,7 +8,7 @@
     // "custom/keybinds",
     "tray"
   ],
-  "modules-center": ["custom/media" ],
+  "modules-center": ["custom/media"],
   "modules-right": [
     "custom/power",
     "pulseaudio",
@@ -19,8 +19,9 @@
     // "bluetooth",
     "battery",
     "network",
-    "custom/color",
+    // "custom/color",
     "custom/clock"
+
   ],
 
   "custom/keybinds": {
