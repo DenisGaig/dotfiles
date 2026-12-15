@@ -60,3 +60,16 @@ end
 function yre --description "Supprimer des paquets (yay + fzf)"
     yay -Qqm | fzf -q "$argv" -m --preview 'yay -Qi {1}' | xargs -ro yay -Rns
 end
+
+
+# Open a file or directory with the default application
+function fop --description "Open a file or directory with xdg-open"
+    set -l selection (fzf)
+
+    # Nothing selected (fzf cancelled)
+    if test -z "$selection"
+        return
+    end
+
+    xdg-open "$selection"
+end
