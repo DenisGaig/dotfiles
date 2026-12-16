@@ -145,11 +145,6 @@ function M.show()
     local width = math.max(1, math.floor(img_width * scale))
     local height = math.max(1, math.floor(img_height * scale / M.config.cell_ratio))
 
-    -- local scale = math.min(max_width / img_width, max_height / img_height)
-    --
-    -- local width = math.max(1, math.floor(img_width * scale))
-    -- local height = math.max(1, math.floor(img_height * scale))
-
     -- Lecture et affichage de l'image.
     local ok, result = pcall(function()
         local data = vim.fn.readblob(path)
@@ -196,6 +191,14 @@ function M.setup(opts)
         callback = M.hide,
         desc = "Masquer l'image Markdown en quittant le buffer",
     })
+end
+
+function M.toggle()
+    if image_id then
+        M.hide()
+    else
+        M.show()
+    end
 end
 
 return M
