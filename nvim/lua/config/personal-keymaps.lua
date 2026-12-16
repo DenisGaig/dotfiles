@@ -1,4 +1,12 @@
 -- =======================================================
+-- 🔑 Keymap pour visualiser les images png dans markdown
+-- =======================================================
+
+local mi = require "markdown-images"
+
+vim.keymap.set("n", "<leader>mi", mi.toggle, { buffer = true, desc = "Basculer l'image Markdown" })
+
+-- =======================================================
 -- 🔑 Keymap pour visualiser les touches saisies = /nvim/lua/keyviz.lua
 -- =======================================================
 
@@ -10,11 +18,6 @@ vim.keymap.set("n", "<leader>uh", require("keyviz").history, { desc = "Historiqu
 -- =======================================================
 
 local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
-
--- vim.keymap.set("n", "<leader>mc", function()
---     vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
---     vim.cmd.redraw()
--- end, { desc = "Clear multicursors" })
 
 vim.keymap.set("n", "<Esc>", function()
     vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
