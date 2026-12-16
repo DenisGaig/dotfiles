@@ -70,6 +70,8 @@ alias gf="git fetch"
 alias gm="git merge"
 alias gremo="git remote -v"
 
+alias lg="lazygit"
+
 # Connexion ssh vers Dell ~/projets
 function p
     ssh dell -t "cd ~/projets/$argv[1] && nvim"
