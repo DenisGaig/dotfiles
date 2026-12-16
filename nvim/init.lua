@@ -11,6 +11,7 @@ require "winbar"
 require "lsp"
 require "config.personal-keymaps"
 require "keyviz"
+require("markdown-images").setup()
 require "config.typst"
 require "emotions"
 
