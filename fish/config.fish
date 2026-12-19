@@ -5,6 +5,9 @@ end
 # Remove the gretting message.
 set -U fish_greeting
 
+# Set the default browser for help fish command.
+set -gx BROWSER "brave"
+
 # Color theme.
 fish_config theme choose "Dracula Official"
 
@@ -71,11 +74,6 @@ alias gm="git merge"
 alias gremo="git remote -v"
 
 alias lg="lazygit"
-
-# Connexion ssh vers Dell ~/projets
-function p
-    ssh dell -t "cd ~/projets/$argv[1] && nvim"
-end
 
 abbr reload 'source ~/.dotfiles/fish/config.fish'
 abbr -a c clear
