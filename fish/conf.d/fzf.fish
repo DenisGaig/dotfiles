@@ -11,7 +11,7 @@ set show_file_or_dir_preview "if [ -d {} ]; then eza --tree --color=always {} | 
 set -gx FZF_CTRL_T_OPTS "--preview 'bash -c \"$show_file_or_dir_preview\"'"
 set -gx FZF_ALT_C_OPTS "--preview 'eza --tree --color=always {} | head -200'"
 
-# ============ Functions tournant avec fzf ===========
+# ============ Functions tournant avec fzf <=>tv ===========
 # équivalent de `tv env`
 function fenv --description "Parcourir les variables d'environnement"
     env | sort | fzf
@@ -28,6 +28,7 @@ function ftext --description "Recherche de texte en direct (rg + fzf)"
         --bind 'enter:become($EDITOR {1} +{2})'
 end
 
+# Explications :
 # rg produit des lignes au format fichier:numeroLigne:texte (grâce à --line-number). Le --delimiter : fait donc :
 # {1} = le chemin du fichier
 # {2} = le numéro de ligne du match
@@ -41,6 +42,58 @@ end
 #chaque changement de requête (change), recharge la liste en exécutant rg avec
 #la requête actuelle".
 
+# ======== Fonctions de recherche ========
+
+function fman --description "Recherche dans le manuel"
+    man -k . | fzf --nth 1,2 | awk '{print $1}' | xargs man
+end
+# --nth 1,2 limite la recherche à la première et deuxième colonne (le nom de la commande et sa description).
+
+function fhelp --description "Recherche dans l'aide des builtins bash"
+    bash -c 'compgen -b' | fzf | xargs -I{} bash -c 'help {}'
+end
+
+function fihelp --description "Parcourir les fonctions fish personnalisées"
+    # Collecter les paires nom/description
+    set -l entries
+    set -l max_len 0
+
+    for fn in (functions -n)
+        set -l info (functions --details --verbose $fn)
+        set -l desc $info[5]
+
+        if test -n "$desc"; and test "$desc" != "n/a"
+            set -a entries $fn\t$desc
+            if test (string length $fn) -gt $max_len
+                set max_len (string length $fn)
+            end
+        end
+    end
+
+    # Afficher avec padding dynamique
+    for e in $entries
+        set -l parts (string split \t -- $e)
+        printf "%-"(math $max_len + 3)"s%s\n" $parts[1] $parts[2]
+    end | fzf --header "Fonctions disponibles" --no-preview
+end
+
+
+# ======== Fonctions utilitaires ========
+function mkcd
+    mkdir -pv $argv; and cd $argv
+end
+
+# Open a file or directory with the default application
+function fop --description "Ouvre un fichier avec xdg-open"
+    set -l selection (fzf)
+
+    # Nothing selected (fzf cancelled)
+    if test -z "$selection"
+        return
+    end
+
+    xdg-open "$selection"
+end
 
 # ======== Pacman et Yay ========
 function pin --description "Installer des paquets (pacman + fzf)"
@@ -59,17 +112,4 @@ end
 
 function yre --description "Supprimer des paquets (yay + fzf)"
     yay -Qqm | fzf -q "$argv" -m --preview 'yay -Qi {1}' | xargs -ro yay -Rns
-end
-
-
-# Open a file or directory with the default application
-function fop --description "Open a file or directory with xdg-open"
-    set -l selection (fzf)
-
-    # Nothing selected (fzf cancelled)
-    if test -z "$selection"
-        return
-    end
-
-    xdg-open "$selection"
 end
