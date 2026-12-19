@@ -1,0 +1,124 @@
+configuration {
+    font: "JetBrainsMono Nerd Font 11";
+    show-icons: false;
+    display-drun: "POMODORO";
+}
+
+@import "shared/mocha.rasi"
+@import "shared/fonts.rasi"
+
+* {
+  bg:         #282A36;
+  bg-alt:     #2a2a3e;
+  fg:         #cdd6f4;
+  accent:     #44475A;
+  urgent:     #FF4040;
+  selected:   #bd93f9;
+  // purple:     #bd93f9;
+
+  background-color: transparent;
+  text-color:       @fg;
+}
+
+window {
+  transparency:     "none";
+  location:         northeast;
+  width:            300px;
+  y-offset:         10px;
+  x-offset:         -10px;
+
+  enabled:          true;
+  background-color: @bg;
+  border:           1px solid;
+  border-color:     #BD93F9;
+  border-radius:    8px;
+}
+
+mainbox {
+  padding: 8px;
+  background-color: transparent;
+  children: [ "banner", "inputbar", "message", "listview" ];
+}
+
+banner {
+  margin: 10px 10px 0px 10px;
+  padding: 80px 0px;
+  border-radius: 10px;
+  background-image: url("~/.config/rofi/images/lapin-blanc.jpg", width);
+  children: [ "dummy" ];
+}
+
+dummy {
+  expand: true;
+  background-color: transparent;
+}
+
+inputbar {
+  margin: 10px 10px 10px 10px;
+  padding: 0px;
+  spacing: 0px;
+  border-radius: 8px;
+  background-color: @bg-alt;
+  children: [ "prompt", "entry" ];
+}
+
+prompt {
+  padding: 10px 14px;
+  border-radius: 8px 0px 0px 8px;
+  background-color: @selected;
+  text-color: @bg;
+  vertical-align: 0.5;
+  font: "FiraCode Nerd Font Bold 10";
+}
+
+entry {
+  padding: 10px 12px;
+  background-color: transparent;
+  text-color: @fg;
+  vertical-align: 0.5;
+  placeholder: "ex. 40";
+  placeholder-color: @accent;
+}
+
+listview {
+  lines:        3;
+  scrollbar:    false;
+  border:       0;
+  margin:       10px;
+  padding:      4px 0;
+  background-color: transparent;
+}
+
+element {
+  padding:      6px 6px;
+  border-radius: 4px;
+  background-color: @bg;
+  text-color: @fg;
+}
+
+// element normal.normal {
+//   background-color: @bg;
+//   text-color:       @fg;
+// }
+
+element selected {
+  background-color: @accent;
+  text-color:       @selected;
+}
+
+// element selected.normal {
+//   background-color: @accent;
+//   text-color:       @selected;
+// }
+
+element-text {
+    background-color: @bg;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-text selected {
+    background-color: @accent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
