@@ -77,6 +77,8 @@ alias lg="lazygit"
 
 abbr reload 'source ~/.dotfiles/fish/config.fish'
 abbr -a c clear
+abbr svu 'sv user'
+abbr svs 'sv system'
 
 # ============ FZF ===========
 # Utilise CTRL+T pour rechercher des fichiers
