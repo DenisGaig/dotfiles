@@ -9,6 +9,7 @@ RN_DIR="${RN_DIR:-$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && p
 source "$RN_DIR/lib.sh"
 
 SWEEP_PARALLEL=50 # pings simultanés pendant le balayage
+HOSTS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/rofi-net/hosts"
 
 # Passerelle et interface de la route par défaut
 GW=$(ip -4 route show default | awk '{print $3; exit}')
@@ -39,13 +40,23 @@ sweep() {
 # (FAILED / INCOMPLETE) sont ignorées.
 list_hosts() {
     printf '%-15s %-17s %-10s %s\n' "${MYIP:--}" "-" "-" "moi"
-    ip -4 neigh show dev "$IFACE" | awk -v gw="$GW" '
-    {
-      mac = ""
-      for (i = 1; i <= NF; i++) if ($i == "lladdr") mac = $(i+1)
-      if (mac == "" || $NF == "FAILED" || $NF == "INCOMPLETE") next
-      printf "%s\t%s\t%s\t%s\n", $1, mac, $NF, ($1 == gw ? "passerelle" : "")
-    }' |
+    ip -4 neigh show dev "$IFACE" | awk -v gw="$GW" -v hf="$HOSTS_FILE" '
+        BEGIN {
+          while ((getline line < hf) > 0) {
+            if (line ~ /^[[:space:]]*(#|$)/) continue
+            mac = line; sub(/[[:space:]].*/, "", mac)
+            name = line; sub(/^[^[:space:]]+[[:space:]]+/, "", name)
+            names[tolower(mac)] = name
+          }
+        }
+        {
+          mac = ""
+          for (i = 1; i <= NF; i++) if ($i == "lladdr") mac = $(i+1)
+          if (mac == "" || $NF == "FAILED" || $NF == "INCOMPLETE") next
+          tag = names[tolower(mac)]
+          if (tag == "" && $1 == gw) tag = "passerelle"
+          printf "%s\t%s\t%s\t%s\n", $1, mac, $NF, tag
+        }' |
         sort -t. -k4,4n |
         while IFS=$'\t' read -r ip mac state tag; do
             printf '%-15s %-17s %-10s %s\n' "$ip" "$mac" "$state" "$tag"
