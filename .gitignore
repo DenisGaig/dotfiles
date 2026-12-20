@@ -1,4 +1,7 @@
 nvim/codeium_config.json
 nvim/db_ui/
+
 fish/secrets.fish
 fish/fish_variables
+
+rofi/scripts/rofi-net/hosts
