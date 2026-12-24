@@ -45,15 +45,15 @@ end
 # ======== Fonctions de recherche ========
 
 function fman --description "Recherche dans le manuel"
-    man -k . | fzf --nth 1,2 | awk '{print $1}' | xargs man
+    man -k . | fzf --header "Recherche dans le manuel (man)" --nth 1,2 | awk '{print $1}' | xargs man
 end
 # --nth 1,2 limite la recherche à la première et deuxième colonne (le nom de la commande et sa description).
 
 function fhelp --description "Recherche dans l'aide des builtins bash"
-    bash -c 'compgen -b' | fzf | xargs -I{} bash -c 'help {}'
+    bash -c 'compgen -b' | fzf --header "Recherche dans l'aide des builtins bash" | xargs -I{} bash -c 'help {}'
 end
 
-function fihelp --description "Parcourir les fonctions fish personnalisées"
+function ffish --description "Parcourir les fonctions fish personnalisées"
     # Collecter les paires nom/description
     set -l entries
     set -l max_len 0
@@ -70,11 +70,19 @@ function fihelp --description "Parcourir les fonctions fish personnalisées"
         end
     end
 
+    for line in (abbr --show)
+        set -l m (string match -r -- '^abbr -a (?:.*? )?-- (\S+) (.*)$' $line)
+        or continue
+        set -a entries "$m[2]"\t"[abbr]"\t"$m[3]"
+        set max_len (math "max($max_len, "(string length -- $m[2])")")
+    end
+
     # Afficher avec padding dynamique
     for e in $entries
         set -l parts (string split \t -- $e)
-        printf "%-"(math $max_len + 3)"s%s\n" $parts[1] $parts[2]
-    end | fzf --header "Fonctions disponibles" --no-preview
+        printf "%-"(math $max_len + 3)"s%-8s%s\n" $parts[1] $parts[2] $parts[3]
+    end | sort | fzf --header "Fonctions et abbr fish disponibles" --no-preview
+
 end
 
 
@@ -84,15 +92,10 @@ function mkcd
 end
 
 # Open a file or directory with the default application
-function fop --description "Ouvre un fichier avec xdg-open"
+function fop --description "Ouvre un fichier avec gio open"
     set -l selection (fzf)
-
-    # Nothing selected (fzf cancelled)
-    if test -z "$selection"
-        return
-    end
-
-    xdg-open "$selection"
+    test -z "$selection"; and return
+    gio open "$selection"
 end
 
 # ======== Pacman et Yay ========
