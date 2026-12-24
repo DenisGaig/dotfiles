@@ -79,6 +79,9 @@ abbr reload 'source ~/.dotfiles/fish/config.fish'
 abbr -a c clear
 abbr svu 'sv user'
 abbr svs 'sv system'
+abbr meteo 'curl wttr.in/medreac?lang=fr'
+abbr met 'curl wttr.in/medreac?0q&lang=fr'
+abbr fast 'fastfetch -c examples/13'
 
 # ============ FZF ===========
 # Utilise CTRL+T pour rechercher des fichiers
