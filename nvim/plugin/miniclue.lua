@@ -86,6 +86,7 @@ add_on_event("UIEnter", {
                     { mode = { "n", "x" }, keys = "<leader>c", desc = "+code" },
                     { mode = { "n", "x" }, keys = "<leader>f", desc = "+find" },
                     { mode = { "n", "x" }, keys = "<leader>l", desc = "+launch" },
+                    { mode = { "n", "x" }, keys = "<leader>m", desc = "+markdown" },
                     { mode = "n", keys = "<leader>b", desc = "+buffers" },
                     { mode = "n", keys = "<leader>d", desc = "+debug" },
                     { mode = "n", keys = "<leader>p", desc = "+package manager" },
