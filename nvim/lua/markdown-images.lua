@@ -186,6 +186,20 @@ function M.setup(opts)
         desc = "Masquer l'image Markdown",
     })
 
+    -- =======================================================
+    -- 🔑 Keymap pour visualiser les images PNG dans Markdown
+    -- =======================================================
+
+    vim.api.nvim_create_autocmd("FileType", {
+        pattern = { "markdown", "mdx" },
+        callback = function(ev)
+            vim.keymap.set("n", "<leader>mi", require("markdown-images").toggle, {
+                buffer = ev.buf,
+                desc = "Basculer l'image Markdown",
+            })
+        end,
+    })
+
     -- Nettoyage lorsque l'on quitte le buffer.
     vim.api.nvim_create_autocmd("BufLeave", {
         callback = M.hide,

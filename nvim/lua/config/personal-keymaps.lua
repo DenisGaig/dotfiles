@@ -1,12 +1,4 @@
 -- =======================================================
--- 🔑 Keymap pour visualiser les images png dans markdown
--- =======================================================
-
-local mi = require "markdown-images"
-
-vim.keymap.set("n", "<leader>mi", mi.toggle, { buffer = true, desc = "Basculer l'image Markdown" })
-
--- =======================================================
 -- 🔑 Keymap pour visualiser les touches saisies = /nvim/lua/keyviz.lua
 -- =======================================================
 
